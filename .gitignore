@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+__MACOSX/
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

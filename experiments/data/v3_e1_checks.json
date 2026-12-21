@@ -1,0 +1,64 @@
+{
+ "settings": {
+  "dk": 0.1,
+  "kf": 0.01,
+  "s": 1.0
+ },
+ "normalization": {
+  "N": 400000,
+  "log_P_deployed_trip": -3.4533436659646632,
+  "relerr_P_deployed": 0.008175705887815665,
+  "log_Z_query": -14.494775508344024,
+  "relerr_Z_query": 0.06027875031766479,
+  "log_Z_norm": -7.177503284869335,
+  "relerr_Z_norm": 0.004897981129744961,
+  "log_P_fused_trip": -7.3172722234746885,
+  "ess_norm": 0.09437445519401261,
+  "intV_quantiles": {
+   "0.01": 4.597874201510965,
+   "0.1": 6.342716022282997,
+   "0.5": 8.885391281147609,
+   "0.9": 11.818155333130443,
+   "0.99": 14.403586188010381
+  },
+  "shares_deployed": [
+   0.9415982680941282,
+   0.05840173190579836
+  ]
+ },
+ "riccati": {
+  "G2_tilt0": {
+   "c0": -17.19393320246457,
+   "n_negative_det": 0,
+   "first_negative_step": null,
+   "sum_half_logabsdet": -0.7473841227287453,
+   "min_eig_A_overall": -559.0195704813563,
+   "steps_with_indefinite_A": 1000
+  },
+  "G2_tilt1": {
+   "c0": -12.2401809812686,
+   "n_negative_det": 0,
+   "first_negative_step": null,
+   "sum_half_logabsdet": -3.2607549336613055,
+   "min_eig_A_overall": -559.6408174182335,
+   "steps_with_indefinite_A": 1000
+  },
+  "G3_tilt0": {
+   "c0": -23.075289218179194,
+   "n_negative_det": 0,
+   "first_negative_step": null,
+   "sum_half_logabsdet": -1.2486055372819216,
+   "min_eig_A_overall": -544.8362238678263,
+   "steps_with_indefinite_A": 1000
+  },
+  "G3_tilt1": {
+   "c0": -12.318139758751416,
+   "n_negative_det": 0,
+   "first_negative_step": null,
+   "sum_half_logabsdet": -3.8541018090516332,
+   "min_eig_A_overall": -548.9655605797628,
+   "steps_with_indefinite_A": 1000
+  }
+ },
+ "time_s": 449.89791798591614
+}

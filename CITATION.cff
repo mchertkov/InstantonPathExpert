@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper (arXiv identifier to be added) or this repository."
+title: "Reusing Stochastic Models: Path Experts, Their Interaction, and Competing Instantons"
+authors:
+  - family-names: Chertkov
+    given-names: Michael
+    affiliation: University of Arizona
+type: software
+license: MIT
+repository-code: "https://github.com/mchertkov/InstantonPathExpert"
+date-released: 2026-12-21
+keywords:
+  - stochastic differential equations
+  - product of experts
+  - Doob transform
+  - instantons
+  - large deviations
+  - sequential Monte Carlo
+  - rare events
