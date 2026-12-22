@@ -77,7 +77,7 @@ ax.axhline(max(tube_ess, 1e-5), color=C[2], ls=":", lw=1.4, label="Gaussian tube
 _smc = DATA / "v3_e1_smc_s1.0.json"   # v3: guided and twisted SMC, final ESS/N averaged over five seeds
 if _smc.exists():
     ax.axhline(np.mean([r["final_ess"] for r in json.load(open(_smc))["runs"]]), color=C[3], ls="-.", lw=1.4, label="guided and twisted SMC (final)")
-ax.set_xlabel("refinement round $k$"); ax.set_ylabel("ESS$/N$"); ax.set_ylim(1e-5, 3e2); ax.set_yticks([1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1])
+ax.set_xlabel("refinement round"); ax.set_ylabel("ESS$/N$"); ax.set_ylim(1e-5, 3e2); ax.set_yticks([1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1])
 ax.legend(fontsize=6.2, loc="upper center", ncol=2, columnspacing=0.8, handlelength=1.6)  # v3: two columns above the SMC line (axis extended, ticks stop at 1)
 ax.set_title("(d) samplers for the fused law", loc="left")
 save(fig, "e1g9_grid")
