@@ -20,7 +20,7 @@ def flows(path):  # GSU flows of G2, G3 along a path (array of states)
 # 6. v3: (d) also shows the final ESS/N of guided and twisted SMC (v3_e1_smc_s1.0.json, mean of five seeds).
 # Changed: (d) adds the SMC line; tube line from the corrected recursion.
 fig, axs = plt.subplots(2, 2, figsize=(7.2, 4.9)); plt.subplots_adjust(hspace=0.5, wspace=0.32)
-# (a) loading along target-distributed paths, coloured by tripped transformer
+# (a) loading along target-distributed paths, colored by tripped transformer
 ax = axs[0, 0]; rec = d["ce_tubes"]["rec"] if "ce_tubes" in d else d["ce_rec"]; P = rec["paths"]; w = rec["w"]; comps = rec["comps"]
 tt = np.linspace(0, T, P.shape[1])
 idx = np.argsort(-w)[:60]
@@ -52,12 +52,12 @@ for i in range(len(lp)):
 ax.set_yscale("log"); ax.set_ylim(1e-5, 0.5); ax.set_xticks(x); ax.set_xticklabels(labs, fontsize=6.5)
 ax.set_ylabel("$P$(trip of G2 / of G3)"); ax.set_title("(b) trip probability by transformer", loc="left")
 ax.legend(fontsize=6.5, loc="upper right")
-# (c) instanton noise: a shared data-centre surge and route-specific branches
+# (c) instanton noise: a shared data-center surge and route-specific branches
 ax = axs[1, 0]; tn = t[:-1]
-lab_ch = ["G1 mech.", "G2 mech.", "G3 mech.", "load 5", "load 6", "data centre"]
+lab_ch = ["G1 mech.", "G2 mech.", "G3 mech.", "load 5", "load 6", "data center"]
 for r, ins in enumerate(d["inst"]):
     xi = ins["xi"] / np.sqrt(T / N)
-    ax.plot(tn, xi[:, 5], color=C[r], lw=1.6, label="data-centre load, G%d route" % (r + 2))
+    ax.plot(tn, xi[:, 5], color=C[r], lw=1.6, label="data-center load, G%d route" % (r + 2))
     ax.plot(tn, xi[:, 1 + r], color=C[r], lw=1.0, ls=":", label="G%d mech. power, G%d route" % (r + 2, r + 2))
 ax.set_xlabel("time after burst (s)"); ax.set_ylabel("instanton forcing $\\xi_n/\\sqrt{\\Delta t}$"); ax.legend(fontsize=5.8, loc="lower center", ncol=2, columnspacing=0.6, handlelength=1.4); ax.set_ylim(bottom=ax.get_ylim()[0] - 3.4)  # v3: legend below the curves
 ax.set_title("(c) two instantons: trunk and branches", loc="left")
