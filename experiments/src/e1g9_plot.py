@@ -57,9 +57,9 @@ ax = axs[1, 0]; tn = t[:-1]
 lab_ch = ["G1 mech.", "G2 mech.", "G3 mech.", "load 5", "load 6", "data centre"]
 for r, ins in enumerate(d["inst"]):
     xi = ins["xi"] / np.sqrt(T / N)
-    ax.plot(tn, xi[:, 5], color=C[r], lw=1.6, label="DC surge, G%d route" % (r + 2))
+    ax.plot(tn, xi[:, 5], color=C[r], lw=1.6, label="data-centre load, G%d route" % (r + 2))
     ax.plot(tn, xi[:, 1 + r], color=C[r], lw=1.0, ls=":", label="G%d mech. power, G%d route" % (r + 2, r + 2))
-ax.set_xlabel("time after burst (s)"); ax.set_ylabel("instanton forcing $\\xi_n/\\sqrt{\\Delta t}$"); ax.legend(fontsize=5.8, loc="lower center", ncol=2, columnspacing=0.6, handlelength=1.4); ax.set_ylim(bottom=ax.get_ylim()[0] - 2.2)  # v3: legend below the curves
+ax.set_xlabel("time after burst (s)"); ax.set_ylabel("instanton forcing $\\xi_n/\\sqrt{\\Delta t}$"); ax.legend(fontsize=5.8, loc="lower center", ncol=2, columnspacing=0.6, handlelength=1.4); ax.set_ylim(bottom=ax.get_ylim()[0] - 3.4)  # v3: legend below the curves
 ax.set_title("(c) two instantons: trunk and branches", loc="left")
 # (d) samplers
 ax = axs[1, 1]
@@ -73,13 +73,13 @@ elif "ce_tubes" in d:
     ct = [h["ess"] for h in d["ce_tubes"][1.0]]; ax.semilogy(range(len(ct)), ct, "s-", color=C[0], label="adaptive (from tubes)")
 ax.axhline(d["Pstar"]["ess"], color=MUTED, ls="--", lw=1, label="nominal SDE")
 tube_ess = json.load(open(_t2))["ess_mean"] if _t2.exists() else d["tubes"]["ess"]
-ax.axhline(max(tube_ess, 1e-5), color=C[2], ls=":", lw=1.4, label="Riccati tubes")
+ax.axhline(max(tube_ess, 1e-5), color=C[2], ls=":", lw=1.4, label="Gaussian tubes")
 _smc = DATA / "v3_e1_smc_s1.0.json"   # v3: guided and twisted SMC, final ESS/N averaged over five seeds
 if _smc.exists():
-    ax.axhline(np.mean([r["final_ess"] for r in json.load(open(_smc))["runs"]]), color=C[3], ls="-.", lw=1.4, label="twisted SMC (final)")
+    ax.axhline(np.mean([r["final_ess"] for r in json.load(open(_smc))["runs"]]), color=C[3], ls="-.", lw=1.4, label="guided and twisted SMC (final)")
 ax.set_xlabel("refinement round $k$"); ax.set_ylabel("ESS$/N$"); ax.set_ylim(1e-5, 3e2); ax.set_yticks([1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1])
 ax.legend(fontsize=6.2, loc="upper center", ncol=2, columnspacing=0.8, handlelength=1.6)  # v3: two columns above the SMC line (axis extended, ticks stop at 1)
-ax.set_title("(d) samplers for the composed law", loc="left")
+ax.set_title("(d) samplers for the fused law", loc="left")
 save(fig, "e1g9_grid")
 summ = {k: d[k] for k in ("R", "P1", "P2", "Pstar", "tubes", "ce_final", "laplace", "laplace_total")}
 summ["J"] = [i["J"] for i in d["inst"]]; summ["energy"] = [(0.5 * (i["xi"]**2).sum(0)).tolist() for i in d["inst"]]

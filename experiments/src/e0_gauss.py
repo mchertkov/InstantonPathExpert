@@ -151,7 +151,7 @@ def main():
     lw, xT, _ = simulate(1.0, 100000, "nominal", rng); w = np.exp(lw - lw.max())
     bins = np.linspace(mean_star - 0.9, mean_star + 0.9, 37)
     ax.hist(xT, bins, density=True, color=C[3], alpha=0.55, label="nominal, unweighted")
-    ax.hist(xT, bins, weights=w, density=True, histtype="step", color=C[0], lw=1.6, label="nominal, FK-weighted")
+    ax.hist(xT, bins, weights=w, density=True, histtype="step", color=C[0], lw=1.6, label="nominal, reweighted")
     ax.plot(bins, np.exp(-(bins - mean_star)**2 / (2 * var_star)) / np.sqrt(2 * np.pi * var_star), color=INK, lw=1, ls=":", label=r"exact $\mathsf{P}^\star$")
     ax.set_xlabel("$X_T$"); ax.set_ylabel("density"); ax.set_title(r"endpoint law, $\mu=1$"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), fontsize=6.2)
     panel_label(ax, "b")
@@ -164,7 +164,7 @@ def main():
     ax = axs[1, 0]
     tt = [e[0] for e in errs]; ee = [e[1] for e in errs]
     ax.semilogy(tt, ee, "o-", color=C[0], ms=3.5)
-    ax.set_xlabel(r"time to go $\tau$"); ax.set_ylabel("max rel. error"); ax.set_title(r"PDE $h$ vs $H/(h_1h_2)$")
+    ax.set_xlabel(r"time-to-go $\tau$"); ax.set_ylabel("max rel. error"); ax.set_title(r"PDE $h$ vs $H/(h_1h_2)$")
     panel_label(ax, "d")
     ax = axs[1, 1]
     LZ = logZb(B1, B2)
@@ -179,7 +179,7 @@ def main():
     ax.plot([f[0] for f in Fnom], np.log1p([f[1] for f in Fnom]), color=C[1], label=r"prefix $\mathsf{Q}_{\bar b}$")
     ax.axhline(aR, color=C[0], ls=":", lw=1); ax.axhline(aN, color=C[1], ls=":", lw=1)
     ax.set_xlabel("steering onset $t$"); ax.set_ylabel(r"$\log(1+F(t))$"); ax.set_title("delayed-steering floor")
-    ax.text(0.03, aR + 0.12, "KL bounds (dotted)", fontsize=6.5, color=MUTED)
+    ax.text(0.03, aR + 0.12, "relative-entropy bounds (dotted)", fontsize=6.5, color=MUTED)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2); panel_label(ax, "f")
     save(fig, "e0_gauss")
     print("done", out["discrete_factorization_maxgap"], out["endpoint"], out["logZ_corner"], aR, aN)

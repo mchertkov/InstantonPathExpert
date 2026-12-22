@@ -38,7 +38,7 @@ The paper presents the examples in ladder order. The code keeps the names of an 
 
 | Paper | Script (from `experiments/src`) | Data |
 |---|---|---|
-| Fig. 1, concept | TikZ in the paper source; coordinates of panel (c) from `fig1_concept_coords.py` | none |
+| Fig. 1, concept | TikZ in the paper source (added with the arXiv posting); coordinates of panel (c) from `fig1_concept_coords.py` | none |
 | Fig. 2, one step of a product | `fig_onestep.py` | none |
 | Fig. 3, E0 | `e0_gauss.py` | `e0.json` |
 | Fig. 4, E1 ligand and receptor | `e3_mol.py` | `e3.json` |

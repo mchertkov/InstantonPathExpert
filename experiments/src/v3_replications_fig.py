@@ -35,13 +35,13 @@ for mode, c, mk in (('nominal', MUTED, 'o'), ('tubes', C[2], 's'), ('doob', INK,
         e = [r['ess'] for r in rf[('flow', s)][mode]]
         ax.plot([s] * len(e), e, mk, color=c, alpha=0.35, ms=3)
     ax.errorbar(ss, [np.mean([r['ess'] for r in rf[('flow', s)][mode]]) for s in ss], [np.std([r['ess'] for r in rf[('flow', s)][mode]]) for s in ss],
-                fmt=mk + '-', color=c, ms=4, capsize=2, label=mode)
+                fmt=mk + '-', color=c, ms=4, capsize=2, label={'doob': 'exact Doob'}.get(mode, mode))
 ax.set_yscale('log'); ax.set_xlabel('noise level $s$'); ax.set_ylabel('ESS$/N$'); ax.set_title('(a) E2 samplers, 5 seeds', loc='left'); ax.legend(fontsize=6.5)
 ax = axs[1]
 for j, (mode, c) in enumerate((('nominal', MUTED), ('tubes', C[2]))):
     z = [r['logZ'] for r in rg[('grid', 1.0)][mode]]; se = [r['relerr'] for r in rg[('grid', 1.0)][mode]]
     ax.errorbar(np.arange(5) + 0.15 * j, z, se, fmt='o', color=c, ms=3.5, capsize=2, label=mode + ' (single-run s.e.)')
 main = pickle.load(open(DATA / 'e1g9_s1.0.pkl', 'rb'))['Pstar']['logZ']
-ax.axhline(main, color=INK, lw=0.8, ls='--', label='main run, 4e5 paths')
+ax.axhline(main, color=INK, lw=0.8, ls='--', label=r'main run, $4\times10^5$ paths')
 ax.set_xlabel('seed'); ax.set_ylabel('$\\log Z_{(1,1)}[g]$, fusion'); ax.set_title('(b) E3 estimates, 5 seeds', loc='left'); ax.legend(fontsize=6)  # v3: the axis is Z[g], not P(trip) (see v3_e1_checks.py)
 save(fig, 'replications'); display(Image(str(PNG / 'replications.png')))

@@ -203,7 +203,7 @@ def figures(rows, keep):
     ax.plot([], [], color=C[3], lw=0.8, label="oracle Doob samples")
     for k, c, ls in (("receptor_first", C[0], "-"), ("ligand_first", C[1], "--")):
         pth = keep["inst"][k]["path"]; ax.plot(pth[:, 0], pth[:, 1], color="white", lw=3.2)
-        ax.plot(pth[:, 0], pth[:, 1], color=c, ls=ls, lw=1.7, label=k.replace("_", " ") + " instanton")
+        ax.plot(pth[:, 0], pth[:, 1], color=c, ls=ls, lw=1.7, label=k.replace("_", "-") + " instanton")
     ax.plot(*X0, "o", color=INK, ms=4); ax.set_xlim(-0.6, 2.4); ax.set_ylim(-1.7, 1.7); ax.grid(False)
     ax.set_xlabel("ligand separation $s$"); ax.set_ylabel("receptor coordinate $q$")
     ax.set_title(r"landscape, Doob paths ($\lambda=3$)"); ax.legend(loc="upper right", fontsize=5.8); panel_label(ax, "a")
